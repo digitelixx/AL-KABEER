@@ -7,6 +7,7 @@ const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/hajj", label: "Hajj Packages" },
+  { to: "/hajj-2027-hotels", label: "Hajj 2027 Hotels" },
   { to: "/umrah", label: "Umrah Packages" },
   { to: "/services", label: "Services" },
   { to: "/gallery", label: "Gallery" },
