@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as Hajj2027HotelsRouteImport } from './routes/hajj-2027-hotels'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as HajjIndexRouteImport } from './routes/hajj.index'
 import { Route as HajjCityRouteImport } from './routes/hajj.$city'
@@ -44,6 +45,11 @@ const FaqRoute = FaqRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Hajj2027HotelsRoute = Hajj2027HotelsRouteImport.update({
+  id: '/hajj-2027-hotels',
+  path: '/hajj-2027-hotels',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/hajj-2027-hotels': typeof Hajj2027HotelsRoute
   '/services': typeof ServicesRoute
   '/hajj/$city': typeof HajjCityRoute
   '/packages/$slug': typeof PackagesSlugRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/hajj-2027-hotels': typeof Hajj2027HotelsRoute
   '/services': typeof ServicesRoute
   '/hajj/$city': typeof HajjCityRoute
   '/packages/$slug': typeof PackagesSlugRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/hajj-2027-hotels': typeof Hajj2027HotelsRoute
   '/services': typeof ServicesRoute
   '/hajj/$city': typeof HajjCityRoute
   '/packages/$slug': typeof PackagesSlugRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/gallery'
+    | '/hajj-2027-hotels'
     | '/services'
     | '/hajj/$city'
     | '/packages/$slug'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/gallery'
+    | '/hajj-2027-hotels'
     | '/services'
     | '/hajj/$city'
     | '/packages/$slug'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/gallery'
+    | '/hajj-2027-hotels'
     | '/services'
     | '/hajj/$city'
     | '/packages/$slug'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
+  Hajj2027HotelsRoute: typeof Hajj2027HotelsRoute
   ServicesRoute: typeof ServicesRoute
   HajjCityRoute: typeof HajjCityRoute
   PackagesSlugRoute: typeof PackagesSlugRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hajj-2027-hotels': {
+      id: '/hajj-2027-hotels'
+      path: '/hajj-2027-hotels'
+      fullPath: '/hajj-2027-hotels'
+      preLoaderRoute: typeof Hajj2027HotelsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
+  Hajj2027HotelsRoute: Hajj2027HotelsRoute,
   ServicesRoute: ServicesRoute,
   HajjCityRoute: HajjCityRoute,
   PackagesSlugRoute: PackagesSlugRoute,
